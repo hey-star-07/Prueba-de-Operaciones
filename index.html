@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prueba de Multiplicación y División - Calculadora Didáctica</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Estilos personalizados -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+  <!-- Header -->
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-red-500 flex items-center justify-center shadow-lg shadow-amber-500/20">
+          <span class="text-white font-extrabold text-xl">±</span>
+        </div>
+        <div>
+          <h1 class="font-black text-xl tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
+            Prueba de Operaciones
+          </h1>
+          <p class="text-xs text-slate-400">Multiplicaciones (Prueba del 9) & Divisiones (Paso a Paso con Restas y Llevadas)</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow max-w-6xl w-full mx-auto p-4 md:p-6 flex flex-col lg:flex-row gap-6 items-start justify-center">
+    
+    <!-- SECCIÓN 1: CALCULADORA -->
+    <section id="calculator-section" class="w-full lg:max-w-md bg-slate-950 p-6 rounded-3xl border border-slate-800 shadow-2xl flex flex-col gap-4 shrink-0 transition-all duration-300">
+      <!-- Pantalla de la Calculadora -->
+      <div class="bg-slate-900/90 rounded-2xl p-4 border border-slate-800 text-right flex flex-col justify-between min-h-[120px] relative overflow-hidden">
+        <div id="calc-history" class="text-slate-500 text-sm font-medium tracking-wide h-6 overflow-hidden text-ellipsis"></div>
+        <div id="calc-display" class="text-3xl md:text-4xl font-bold text-white tracking-tight break-all select-all">0</div>
+        <div id="calc-badge" class="absolute left-3 top-3 text-[10px] uppercase font-bold tracking-widest px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20 hidden">
+          Modo Especializado
+        </div>
+      </div>
+
+      <!-- Teclado -->
+      <div class="grid grid-cols-4 gap-2.5">
+        <button onclick="pressKey('C')" class="bg-slate-800/80 hover:bg-slate-700 text-red-400 font-bold p-4 rounded-2xl text-lg transition duration-150 active:scale-95 shadow-inner">C</button>
+        <button onclick="pressKey('DEL')" class="bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-bold p-4 rounded-2xl text-lg transition duration-150 active:scale-95 shadow-inner">⌫</button>
+        <button onclick="pressKey('%')" class="bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-bold p-4 rounded-2xl text-lg transition duration-150 active:scale-95 shadow-inner">%</button>
+        <button onclick="pressKey('/')" class="bg-slate-800/80 hover:bg-slate-700 text-cyan-400 font-bold p-4 rounded-2xl text-lg transition duration-150 active:scale-95 shadow-inner">÷</button>
+
+        <button onclick="pressKey('7')" class="bg-slate-900 hover:bg-slate-800/90 text-white font-semibold p-4 rounded-2xl text-lg transition duration-150 active:scale-95 shadow-sm">7</button>
+        <button onclick="pressKey('8')" class="bg-slate-900 hover:bg-slate-800/90 text-white font-semibold p-4 rounded-2xl text-lg transition duration-150 active:scale-95 shadow-sm">8</button>
+        <button onclick="pressKey('9')" class="bg-slate-900 hover:bg-slate-800/90 text-white font-semibold p-4 rounded-2xl text-lg transition duration-150 active:scale-95 shadow-sm">9</button>
+        <button onclick="pressKey('*')" class="bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 font-bold p-4 rounded-2xl text-lg border border-amber-500/20 transition duration-150 active:scale-95 shadow-sm">×</button>
+
+        <button onclick="pressKey('4')" class="bg-slate-900 hover:bg-slate-800/90 text-white font-semibold p-4 rounded-2xl text-lg transition duration-150 active:scale-95 shadow-sm">4</button>
+        <button onclick="pressKey('5')" class="bg-slate-900 hover:bg-slate-800/90 text-white font-semibold p-4 rounded-2xl text-lg transition duration-150 active:scale-95 shadow-sm">5</button>
+        <button onclick="pressKey('6')" class="bg-slate-900 hover:bg-slate-800/90 text-white font-semibold p-4 rounded-2xl text-lg transition duration-150 active:scale-95 shadow-sm">6</button>
+        <button onclick="pressKey('-')" class="bg-slate-800/80 hover:bg-slate-700 text-amber-500 font-bold p-4 rounded-2xl text-lg transition duration-150 active:scale-95 shadow-sm">-</button>
+
+        <button onclick="pressKey('1')" class="bg-slate-900 hover:bg-slate-800/90 text-white font-semibold p-4 rounded-2xl text-lg transition duration-150 active:scale-95 shadow-sm">1</button>
+        <button onclick="pressKey('2')" class="bg-slate-900 hover:bg-slate-800/90 text-white font-semibold p-4 rounded-2xl text-lg transition duration-150 active:scale-95 shadow-sm">2</button>
+        <button onclick="pressKey('3')" class="bg-slate-900 hover:bg-slate-800/90 text-white font-semibold p-4 rounded-2xl text-lg transition duration-150 active:scale-95 shadow-sm">3</button>
+        <button onclick="pressKey('+')" class="bg-slate-800/80 hover:bg-slate-700 text-amber-500 font-bold p-4 rounded-2xl text-lg transition duration-150 active:scale-95 shadow-sm">+</button>
+
+        <button onclick="pressKey('0')" class="col-span-2 bg-slate-900 hover:bg-slate-800/90 text-white font-semibold p-4 rounded-2xl text-lg transition duration-150 active:scale-95 shadow-sm">0</button>
+        <button onclick="pressKey('.')" class="bg-slate-900 hover:bg-slate-800/90 text-white font-semibold p-4 rounded-2xl text-lg transition duration-150 active:scale-95 shadow-sm">.</button>
+        <button onclick="pressKey('=')" class="bg-gradient-to-tr from-amber-500 to-red-500 hover:from-amber-600 hover:to-red-600 text-white font-bold p-4 rounded-2xl text-xl shadow-lg shadow-amber-500/20 transition duration-150 active:scale-95">=</button>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: EXPLICACIÓN PASO A PASO (MULTIPLICACIÓN CON LLEVADAS) -->
+    <section id="step-by-step-section" class="w-full flex-grow bg-slate-950 p-6 rounded-3xl border border-slate-800 shadow-2xl transition-all duration-300 hidden">
+      <div class="flex justify-between items-center border-b border-slate-800 pb-4 mb-6">
+        <div>
+          <span class="text-xs font-bold text-amber-400 uppercase tracking-widest px-2 py-1 rounded bg-amber-400/10 border border-amber-400/20">Demostración Numérica</span>
+          <h2 class="text-2xl font-black mt-2 text-white">Prueba de la Exclusión</h2>
+        </div>
+        <button onclick="backToCalculator()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium transition active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+          Nueva Operación
+        </button>
+      </div>
+
+      <!-- Contenido de la Multiplicación -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-8">
+        <!-- Bloque Izquierdo -->
+        <div class="xl:col-span-7 flex flex-col gap-6">
+          <div id="step-multiplicand-sum" class="p-4 bg-slate-900/60 rounded-2xl border border-slate-800">
+            <h3 class="text-sm font-bold text-slate-400 mb-2 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+              Suma del Multiplicando (Arriba)
+            </h3>
+            <div class="flex flex-wrap items-center gap-2 text-xl font-bold">
+              <span id="mult-digits-expr" class="text-cyan-400"></span>
+              <span id="mult-equals-1" class="text-slate-500">=</span>
+              <span id="mult-digits-step1" class="text-slate-300"></span>
+              <span id="mult-arrow-1" class="text-slate-500">→</span>
+              <span id="mult-digits-step2" class="text-slate-300"></span>
+              <span id="mult-equals-2" class="text-slate-500">=</span>
+              <span id="mult-final-val" class="text-cyan-400 bg-cyan-400/10 px-2.5 py-1 rounded border border-cyan-400/20 text-2xl font-black"></span>
+            </div>
+          </div>
+
+          <div id="step-multiplier-sum" class="p-4 bg-slate-900/60 rounded-2xl border border-slate-800">
+            <h3 class="text-sm font-bold text-slate-400 mb-2 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              Suma del Multiplicador (Abajo)
+            </h3>
+            <div class="flex flex-wrap items-center gap-2 text-xl font-bold">
+              <span id="multiplier-digits-expr" class="text-emerald-400"></span>
+              <span id="multiplier-equals-1" class="text-slate-500">=</span>
+              <span id="multiplier-digits-step1" class="text-slate-300"></span>
+              <span id="multiplier-arrow-1" class="text-slate-500">→</span>
+              <span id="multiplier-digits-step2" class="text-slate-300"></span>
+              <span id="multiplier-equals-2" class="text-slate-500">=</span>
+              <span id="multiplier-final-val" class="text-emerald-400 bg-emerald-400/10 px-2.5 py-1 rounded border border-emerald-400/20 text-2xl font-black"></span>
+            </div>
+          </div>
+
+          <!-- Operación tradicional cuadriculada con LLEVADAS -->
+          <div id="multiplication-grid-card" class="p-5 bg-slate-900/60 rounded-2xl border border-slate-800">
+            <h3 class="text-sm font-bold text-slate-400 mb-4 flex items-center gap-2">
+              <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+              Cuadrícula de Multiplicación (Con Llevadas)
+            </h3>
+            <div class="overflow-x-auto py-2">
+              <div id="multiplication-grid" class="mono-font inline-block min-w-full"></div>
+            </div>
+          </div>
+
+          <div id="step-product-sum" class="p-4 bg-slate-900/60 rounded-2xl border border-slate-800">
+            <h3 class="text-sm font-bold text-slate-400 mb-2 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+              Suma del Producto (Izquierda)
+            </h3>
+            <div class="flex flex-wrap items-center gap-2 text-xl font-bold">
+              <span id="product-digits-expr" class="text-indigo-400"></span>
+              <span id="product-equals-1" class="text-slate-500">=</span>
+              <span id="product-digits-step1" class="text-slate-300"></span>
+              <span id="product-arrow-1" class="text-slate-500">→</span>
+              <span id="product-digits-step2" class="text-slate-300"></span>
+              <span id="product-equals-2" class="text-slate-500">=</span>
+              <span id="product-final-val" class="text-indigo-400 bg-indigo-400/10 px-2.5 py-1 rounded border border-indigo-400/20 text-2xl font-black"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bloque Derecho (La Cruz) -->
+        <div class="xl:col-span-5 flex flex-col items-center justify-start gap-6 bg-slate-900/40 p-6 rounded-2xl border border-slate-800/80 relative">
+          <h3 class="text-sm font-bold text-slate-300 self-start border-b border-slate-800 w-full pb-2 text-center font-semibold">
+            La Cruz de Comprobación
+          </h3>
+          <div class="relative my-6 flex items-center justify-center" style="width: 280px; height: 280px;">
+            <div class="cross-container">
+              <div class="cross-line-1"></div>
+              <div class="cross-line-2"></div>
+            </div>
+            <div class="absolute top-4 left-1/2 transform -translate-x-1/2 flex flex-col items-center">
+              <span class="text-[10px] text-cyan-400 font-semibold tracking-wider uppercase">Arriba</span>
+              <span id="cross-top" class="text-3xl md:text-4xl font-black text-cyan-400"></span>
+            </div>
+            <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex flex-col items-center">
+              <span id="cross-bottom" class="text-3xl md:text-4xl font-black text-emerald-400"></span>
+              <span class="text-[10px] text-emerald-400 font-semibold tracking-wider uppercase">Abajo</span>
+            </div>
+            <div class="absolute left-4 top-1/2 transform -translate-y-1/2 flex flex-col items-center">
+              <span class="text-[10px] text-indigo-400 font-semibold tracking-wider uppercase">Izquierda</span>
+              <span id="cross-left" class="text-3xl md:text-4xl font-black text-indigo-400"></span>
+            </div>
+            <div class="absolute right-4 top-1/2 transform -translate-y-1/2 flex flex-col items-center">
+              <span class="text-[10px] text-pink-400 font-semibold tracking-wider uppercase">Derecha</span>
+              <span id="cross-right" class="text-3xl md:text-4xl font-black text-pink-400"></span>
+            </div>
+            <div class="absolute bg-slate-950 px-3 py-1.5 rounded-xl border border-red-500 shadow-xl shadow-red-500/10 flex flex-col items-center justify-center">
+              <span id="cross-status-symbol" class="text-2xl font-black text-red-500">＝</span>
+              <span id="cross-status-text" class="text-[9px] uppercase font-extrabold tracking-widest text-red-400">VÁLIDO</span>
+            </div>
+          </div>
+          <div class="w-full bg-slate-950/80 p-4 rounded-xl border border-slate-800 text-center">
+            <h4 class="text-xs font-bold text-slate-400 mb-1.5 uppercase tracking-wide">Multiplicación de Extremos (Arriba × Abajo)</h4>
+            <div id="cross-right-equation" class="text-lg font-black text-pink-400"></div>
+          </div>
+          <div id="verdict-banner" class="w-full p-4 rounded-xl flex items-center justify-center border transition duration-150">
+            <div id="verdict-icon" class="mr-2"></div>
+            <div>
+              <h4 id="verdict-title" class="font-bold text-sm"></h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: COMPROBACIÓN DE DIVISIÓN -->
+    <section id="division-proof-section" class="w-full flex-grow bg-slate-950 p-6 rounded-3xl border border-slate-800 shadow-2xl transition-all duration-300 hidden">
+      <div class="flex justify-between items-center border-b border-slate-800 pb-4 mb-6">
+        <div>
+          <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest px-2 py-1 rounded bg-emerald-400/10 border border-emerald-400/20">Demostración Numérica</span>
+          <h2 class="text-2xl font-black mt-2 text-white">Prueba de la División</h2>
+        </div>
+        <button onclick="backToCalculator()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium transition active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+          Nueva Operación
+        </button>
+      </div>
+
+      <div class="relative w-full bg-slate-900/30 rounded-2xl border border-slate-800/80 p-6 md:p-8 min-h-[460px]" id="division-container">
+        <svg class="absolute inset-0 w-full h-full pointer-events-none hidden md:block" id="arrow-svg"></svg>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-4 items-start justify-items-center h-full relative z-10">
+          
+          <div class="flex flex-col items-center gap-4 w-full max-w-[340px]">
+            <h3 class="text-slate-400 font-bold text-lg tracking-wider mb-2 text-center uppercase">división</h3>
+            <div class="bg-slate-950/80 p-6 rounded-2xl border border-slate-800 w-full relative">
+              <div class="grid grid-cols-12 font-bold text-3xl mono-font gap-y-1 relative" id="division-table-grid"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center gap-4 w-full max-w-[360px]">
+            <h3 class="text-slate-400 font-bold text-lg tracking-wider mb-2 text-center uppercase">prueba</h3>
+            <div class="w-full bg-slate-950/80 p-5 rounded-2xl border border-slate-800" id="division-proof-grid-container"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800 py-4 bg-slate-950 text-center text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-2">
+      <p>Aritmética Escolar - Modos de verificación matemática automáticos.</p>
+      <p class="font-medium text-slate-400">© 2026 Prueba de Operaciones</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

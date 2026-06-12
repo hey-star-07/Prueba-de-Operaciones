@@ -1,0 +1,108 @@
+/* Estilos personalizados - Calculadora Didáctica */
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+.mono-font {
+  font-family: 'Fira Code', monospace;
+}
+
+/* Estilos para transiciones suaves */
+.fade-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+/* Cruz de la exclusión del 9 */
+.cross-container {
+  position: relative;
+  width: 240px;
+  height: 240px;
+}
+
+.cross-line-1, .cross-line-2 {
+  position: absolute;
+  background-color: #ef4444; /* Rojo vibrante */
+  border-radius: 4px;
+}
+
+.cross-line-1 {
+  width: 6px;
+  height: 100%;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.cross-line-2 {
+  width: 6px;
+  height: 100%;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) rotate(-45deg);
+}
+
+/* Ajustes para la posición del centro de la cruz */
+.cross-container .absolute {
+  transform: translate(-50%, -50%);
+}
+
+.cross-container > .absolute:first-of-type {
+  top: 10%;
+  left: 50%;
+}
+
+.cross-container > .absolute:nth-of-type(2) {
+  bottom: 10%;
+  left: 50%;
+}
+
+.cross-container > .absolute:nth-of-type(3) {
+  left: 10%;
+  top: 50%;
+}
+
+.cross-container > .absolute:nth-of-type(4) {
+  right: 10%;
+  top: 50%;
+}
+
+.cross-container > .absolute:last-of-type {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #0f172a;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid #ef4444;
+}
+
+/* Mejoras responsivas para la cuadrícula */
+@media (max-width: 768px) {
+  .grid > div {
+    width: 32px;
+    height: 32px;
+    font-size: 0.875rem;
+  }
+}
+
+/* Animaciones suaves */
+button {
+  cursor: pointer;
+  user-select: none;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* Estilos para los elementos de la división */
+#division-table-grid .border-b-2 {
+  border-bottom-width: 2px;
+}
+
+#division-table-grid .border-b-\[4px\] {
+  border-bottom-width: 4px;
+}
